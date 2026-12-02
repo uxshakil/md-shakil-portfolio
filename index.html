@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--s1:#1f93d8;--s2:#9bdcf1;--cloud:#fff;--ground:#b4b4b0;--glass:#cfeee6;--lamp:#ffd75e;--win:#fff8e6;--bar:#ffd23f;--ink:#26231f;--mute:#6f685b;--acc:#c4552d;--line:#26231f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--s1:#0d8ce6;--s2:#8fd0f7;--cloud:#fff;--ground:#c8c2b0;--glass:#cfeee6;--lamp:#ffd75e;--win:#fff8e6;--bar:#ffd23f;--ink:#26231f;--mute:#6f685b;--acc:#c4552d;--line:#26231f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="night"]{--s1:#0e1738;--s2:#33427d;--cloud:#46548f;--ground:#4a4a55;--glass:#ffd98a;--win:#2c2a3d;--bar:#e9a43a;--ink:#f4efe2;--mute:#b3adc4;--acc:#ff9a6b;--line:#0d0c14;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -27,8 +27,8 @@ nav{position:absolute;z-index:6;left:0;right:0;top:0;display:flex;justify-conten
 #tint{position:fixed;inset:0;z-index:2;pointer-events:none;background:var(--tint,transparent);transition:background .8s}
 :root[data-wx="cloudy"]{--tint:rgba(110,125,140,.3)}:root[data-wx="fog"]{--tint:rgba(214,221,226,.6)}:root[data-wx="rain"]{--tint:rgba(62,76,92,.45)}:root[data-wx="storm"]{--tint:rgba(22,27,42,.55)}:root[data-wx="snow"]{--tint:rgba(232,240,247,.5)}
 /* premium weather skies — per-weather gradients, day + night */
-:root{--s3:#dff3ff}:root[data-theme="night"]{--s3:#57679f}
-:root[data-wx="clear"]{--s1:#1476c9;--s2:#79c6ef;--s3:#e3f4ff;--cloud:#fff;--glass:#d8f2ea}
+:root{--s3:#eafaff}:root[data-theme="night"]{--s3:#57679f}
+:root[data-wx="clear"]{--s1:#0d8ce6;--s2:#6fc7f6;--s3:#eafaff;--cloud:#fff;--glass:#d8f2ea}
 :root[data-wx="cloudy"]{--s1:#5f87a8;--s2:#9db8c9;--s3:#d9e6ee;--cloud:#e6edf3;--glass:#d5e7e1;--tint:linear-gradient(180deg,rgba(96,116,136,.28),rgba(160,178,196,.12))}
 :root[data-wx="fog"]{--s1:#8fa5b3;--s2:#c3d2d9;--s3:#eef3f4;--cloud:#edf1f3;--glass:#e2ecec;--tint:linear-gradient(180deg,rgba(226,233,236,.55),rgba(200,212,218,.35))}
 :root[data-wx="rain"]{--s1:#33536e;--s2:#6d8aa3;--s3:#b9cdd9;--cloud:#b3c3d2;--glass:#bcd9ea;--tint:linear-gradient(180deg,rgba(43,62,84,.42),rgba(90,116,140,.18))}
@@ -99,7 +99,7 @@ body.in nav{background:linear-gradient(rgba(35,24,12,.65),transparent)}
 .hs:hover>.art,.hs:focus-visible>.art{transform:scale(1.04)}
 .pill{animation:bob 1.8s ease-in-out infinite}.pill text{font:800 13px Nunito,sans-serif;fill:#26231f}
 @keyframes bob{50%{transform:translateY(-5px)}}
-.bird{animation:fly 16s linear infinite}@keyframes fly{from{transform:translate(-80px,60px)}50%{transform:translate(400px,30px)}to{transform:translate(900px,70px)}}
+.bird{animation:fly 16s linear infinite}.clouds{animation:drift2 70s ease-in-out infinite alternate}@keyframes drift2{from{transform:translateX(-16px)}to{transform:translateX(16px)}}@keyframes fly{from{transform:translate(-80px,60px)}50%{transform:translate(400px,30px)}to{transform:translate(900px,70px)}}
 .leaf{animation:fall 7s linear infinite}@keyframes fall{from{transform:translate(0,-20px) rotate(0)}to{transform:translate(40px,420px) rotate(240deg)}}
 .me{animation:bob 2.6s ease-in-out infinite}
 .lamp{fill:var(--lamp)}.glow{opacity:0;transition:.6s}[data-theme="night"] .glow{opacity:.55}
@@ -157,27 +157,27 @@ a{color:var(--acc)}
 <div id="grain" aria-hidden="true"></div>
 <svg id="scene" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Shakil’s little design studio">
 <g stroke="#26231f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-<g stroke="none" fill="var(--cloud)"><ellipse cx="400" cy="240" rx="230" ry="130"/><ellipse cx="260" cy="150" rx="110" ry="80"/><ellipse cx="560" cy="170" rx="120" ry="90"/><ellipse cx="90" cy="360" rx="120" ry="70"/><ellipse cx="720" cy="350" rx="110" ry="80"/></g>
-<g stroke="none"><path d="M-400 430C-150 330 130 320 320 430z" fill="#86c48f"/><path d="M360 430C520 340 800 320 1200 430z" fill="#63b07a"/><rect x="58" y="350" width="12" height="80" fill="#8b5a2b"/><circle cx="64" cy="336" r="40" fill="#4c9a5a"/><circle cx="34" cy="362" r="26" fill="#5aae68"/><circle cx="96" cy="360" r="28" fill="#5aae68"/><rect x="776" y="340" width="12" height="90" fill="#8b5a2b"/><circle cx="782" cy="326" r="44" fill="#4c9a5a"/><circle cx="750" cy="352" r="28" fill="#5aae68"/></g>
+<g class="clouds" stroke="none" fill="var(--cloud)"><ellipse cx="400" cy="240" rx="230" ry="130"/><ellipse cx="260" cy="150" rx="110" ry="80"/><ellipse cx="560" cy="170" rx="120" ry="90"/><ellipse cx="90" cy="360" rx="120" ry="70"/><ellipse cx="720" cy="350" rx="110" ry="80"/></g>
+<g stroke="none"><path d="M-400 430C-150 330 130 320 320 430z" fill="#7cc78a"/><path d="M360 430C520 340 800 320 1200 430z" fill="#57ab74"/><rect x="58" y="350" width="12" height="80" fill="#8b5a2b"/><circle cx="64" cy="336" r="40" fill="#45a75e"/><circle cx="34" cy="362" r="26" fill="#5fb56e"/><circle cx="96" cy="360" r="28" fill="#5fb56e"/><rect x="776" y="340" width="12" height="90" fill="#8b5a2b"/><circle cx="782" cy="326" r="44" fill="#45a75e"/><circle cx="750" cy="352" r="28" fill="#5fb56e"/></g>
 <rect x="-3000" y="430" width="6800" height="3000" fill="var(--ground)"/>
-<rect x="-3000" y="430" width="6800" height="14" fill="#d8d6cd"/><path d="M-3000 487h6800" stroke="#f4f1e6" stroke-width="3" stroke-dasharray="26 22" fill="none"/>
+<rect x="-3000" y="430" width="6800" height="14" fill="#eae3d0"/><path d="M-3000 487h6800" stroke="#f4f1e6" stroke-width="3" stroke-dasharray="26 22" fill="none"/>
 <g><rect x="736" y="318" width="6" height="112" fill="#3b3a46"/><path d="M724 322h30l-6-16h-18z" fill="#3b3a46"/><circle class="lamp" cx="739" cy="326" r="6"/><circle class="glow" cx="739" cy="328" r="34" fill="#ffd75e" stroke="none"/></g>
-<ellipse cx="400" cy="436" rx="270" ry="8" fill="#9a9a95" stroke="none"/>
-<rect x="165" y="215" width="470" height="215" fill="#f6edd2"/>
-<polygon points="125,232 190,150 610,150 675,232" fill="#2f86c2"/>
+<ellipse cx="400" cy="437" rx="285" ry="10" fill="#7d99a6" opacity=".45" stroke="none"/>
+<rect x="165" y="215" width="470" height="215" fill="#fdf3d7"/>
+<polygon points="125,232 190,150 610,150 675,232" fill="#2277b8"/>
 <g stroke="#1b5f92" stroke-width="3" fill="none"><path d="M215 175h45M300 175h45M455 175h45M540 175h45M185 200h50M285 200h50M465 200h50M565 200h50"/></g>
-<g><polygon points="210,160 210,128 255,98 300,128 300,160" fill="#f6edd2"/><rect x="232" y="124" width="46" height="26" fill="var(--glass)"/><path d="M255 124v26"/></g>
-<polygon points="318,236 400,125 482,236" fill="#f6edd2"/>
-<text x="400" y="212" text-anchor="middle" font-family="Caveat Brush,cursive" font-size="30" fill="#c9c1ab" stroke="none">SHAKIL</text>
-<path d="M388 158a12 12 0 0 1 24 0z" fill="#2f86c2"/><circle class="lamp" cx="400" cy="166" r="6"/><circle class="glow" cx="400" cy="166" r="30" fill="#ffd75e" stroke="none"/>
+<g><polygon points="210,160 210,128 255,98 300,128 300,160" fill="#fdf3d7"/><rect x="232" y="124" width="46" height="26" fill="var(--glass)"/><path d="M255 124v26"/></g>
+<polygon points="318,236 400,125 482,236" fill="#fdf3d7"/>
+<text x="400" y="212" text-anchor="middle" font-family="Caveat Brush,cursive" font-size="30" fill="#d9cdaa" stroke="none">SHAKIL</text>
+<path d="M388 158a12 12 0 0 1 24 0z" fill="#2277b8"/><circle class="lamp" cx="400" cy="166" r="6"/><circle class="glow" cx="400" cy="166" r="30" fill="#ffd75e" stroke="none"/>
 <!-- left window + awning -->
-<rect x="195" y="318" width="100" height="62" fill="var(--glass)"/><path d="M245 318v62"/><rect x="215" y="352" width="14" height="28" rx="4" fill="#2f86c2"/><path d="M222 352v-18M222 340q-8-4-10-12M222 336q8-4 10-14" stroke="#c4552d" fill="none"/>
+<rect x="195" y="318" width="100" height="62" fill="var(--glass)"/><path d="M245 318v62"/><rect x="215" y="352" width="14" height="28" rx="4" fill="#2277b8"/><path d="M222 352v-18M222 340q-8-4-10-12M222 336q8-4 10-14" stroke="#c4552d" fill="none"/>
 <polygon points="185,292 305,292 316,320 174,320" fill="#fff"/><g fill="#ffc933"><polygon points="185,292 205,292 200,320 174,320"/><polygon points="225,292 245,292 245,320 220,320"/><polygon points="265,292 285,292 290,320 265,320"/></g><path d="M185 292 305 292 316 320 174 320z" fill="none"/>
 <!-- right window -->
 <rect x="510" y="298" width="96" height="84" fill="var(--glass)"/><path d="M558 298v84M510 340h96M524 372l18-30M574 372l18-30" stroke-width="2"/>
 <!-- door (Projects) -->
 <g class="hs" id="h-pj" tabindex="0" role="button" aria-label="Enter the studio"><g class="art">
-<rect x="340" y="258" width="120" height="172" fill="#2f86c2"/><rect x="354" y="272" width="42" height="150" fill="var(--glass)"/><rect x="404" y="272" width="42" height="150" fill="var(--glass)"/><path d="M400 272v150" /><circle cx="392" cy="350" r="3" fill="#26231f"/><circle cx="408" cy="350" r="3" fill="#26231f"/>
+<rect x="340" y="258" width="120" height="172" fill="#3d9bd6"/><rect x="354" y="272" width="42" height="150" fill="var(--glass)"/><rect x="404" y="272" width="42" height="150" fill="var(--glass)"/><path d="M400 272v150" /><circle cx="392" cy="350" r="3" fill="#26231f"/><circle cx="408" cy="350" r="3" fill="#26231f"/>
 <rect x="364" y="332" width="48" height="24" rx="3" fill="#fff" transform="rotate(-4 388 344)"/><text x="388" y="349" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#26231f" stroke="none" transform="rotate(-4 388 344)">OPEN</text>
 <rect x="322" y="424" width="156" height="10" fill="#e8d9ae"/></g>
 <g class="pill"><rect x="352" y="236" width="96" height="26" rx="13" fill="#ffd23f"/><text x="400" y="254" text-anchor="middle" stroke="none">Step inside</text></g></g>
