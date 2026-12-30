@@ -373,6 +373,22 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
   .portrait{min-height:340px}
 }
 
+
+/* Mobile polish round 2 */
+section[id],main[id]{scroll-margin-top:84px}
+@media(max-width:640px){
+  #work{margin-top:44px!important}
+  .cta .btn-row{flex-direction:column}
+  .cta .btn-row .btn{width:100%;justify-content:center;white-space:nowrap}
+  .cta .trust{flex-wrap:wrap;line-height:1.5;padding:0 6px}
+  .project .info h3{font-size:16.5px;line-height:1.35}
+  .mobile-nav{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .testi{width:min(300px,78vw)}
+  .testi-wrap:active .testi-track{animation-play-state:paused}
+  .post .meta span:first-child{display:flex;gap:8px}
+  .post .meta br{display:none}
+}
+
 </style>
 </head>
 <body>
