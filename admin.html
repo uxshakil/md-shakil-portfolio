@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — MD Shakil Portfolio</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D96A2B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EMS%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A09;--panel:#161615;--panel2:#1C1C1A;--border:#262624;--text:#F4F1EA;--muted:#9B968C;--accent:#D96A2B;--green:#22C55E;--red:#E05252}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#D96A2B,#8A3B12);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+header h1{font-size:21px;letter-spacing:-.02em}
+header p{color:var(--muted);font-size:13px}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:#fff;color:#111;border-color:#fff}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:var(--red)}
+.btn.small{padding:7px 13px;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 17px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.tab.active{background:#fff;color:#111;border-color:#fff}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px}
+.panel h2{font-size:18px;margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:11px;color:var(--text);font:inherit;font-size:14.5px;padding:11px 13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.field{margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+.stat .n{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.stat p{color:var(--muted);font-size:13px}
+.item{display:flex;gap:14px;align-items:flex-start;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;flex-wrap:wrap}
+.item img{width:84px;height:60px;object-fit:cover;border-radius:9px}
+.item .grow{flex:1;min-width:200px}
+.item b{font-size:15.5px}
+.item small{color:var(--muted);display:block;font-size:13px}
+.pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--border);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pill.new{color:var(--accent);border-color:rgba(217,106,43,.5)}
+.pill.done{color:var(--green);border-color:rgba(34,197,94,.5)}
+.note{background:rgba(217,106,43,.1);border:1px solid rgba(217,106,43,.4);border-radius:14px;padding:15px 17px;font-size:14px;margin-bottom:16px}
+.note b{color:var(--accent)}
+#login{max-width:420px;margin:12vh auto 0}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:16px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#fff;color:#111;font-weight:600;border-radius:999px;padding:12px 22px;transition:.3s;z-index:99;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.toast.show{transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <div id="login" class="panel hidden">
+    <div class="avatar" style="margin-bottom:14px">MS</div>
+    <h2 id="loginTitle">Admin login</h2>
+    <p class="sub" id="loginSub">MD Shakil portfolio maintain korar panel.</p>
+    <div class="field"><label>Password</label><input type="password" id="pw" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="btn primary" id="loginBtn" style="width:100%;justify-content:center">Unlock panel</button>
+    <p class="sub mt">Password ei browser-ei thake. Public site-e change publish korte “Publish” tab theke GitHub-e pathate hobe.</p>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <header>
+      <div class="avatar">MS</div>
+      <div><h1>Portfolio Admin</h1><p>MD Shakil · uxshakil · CV, contact, store, bookings</p></div>
+      <div class="spacer"></div>
+      <a class="btn" href="index.html" target="_blank">View site ↗</a>
+      <button class="btn" id="lockBtn">Lock</button>
+    </header>
+
+    <div class="note"><b>How it works:</b> Ekhane ja change korba, age ei browser-e save hobe (preview). Sobar jonno live korte <b>Publish</b> tab theke GitHub-e publish koro — Vercel auto-deploy kore dibe. Booking request visitor-er WhatsApp/email diye tomar kache asbe; ekhane manually add kore schedule maintain korte parba.</div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="bookings">Bookings / Schedule</button>
+      <button class="tab" data-tab="store">Store (sell)</button>
+      <button class="tab" data-tab="cv">CV &amp; Contact</button>
+      <button class="tab" data-tab="services">Services</button>
+      <button class="tab" data-tab="publish">Publish</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section data-pane="overview">
+      <div class="cards">
+        <div class="stat"><div class="n" id="stBookings">0</div><p>Bookings / schedule</p></div>
+        <div class="stat"><div class="n" id="stNew">0</div><p>New requests</p></div>
+        <div class="stat"><div class="n" id="stStore">0</div><p>Store products</p></div>
+        <div class="stat"><div class="n" id="stCv">—</div><p>CV uploaded</p></div>
+      </div>
+      <div class="panel mt"><h2>Quick checklist</h2><p class="sub">Live korar age egulo boshao:</p>
+        <div id="checklist" style="display:grid;gap:9px;font-size:14.5px"></div>
+      </div>
+    </section>
+
+    <!-- BOOKINGS -->
+    <section data-pane="bookings" class="hidden">
+      <div class="panel">
+        <h2>Add booking / schedule</h2>
+        <p class="sub">Keu WhatsApp/email-e project book korle ekhane add kore rakho — date onujayi sajano thakbe.</p>
+        <div class="grid">
+          <div class="field"><label>Client name *</label><input id="bName" placeholder="Client name"></div>
+          <div class="field"><label>Email / WhatsApp</label><input id="bContact" placeholder="client@email.com"></div>
+          <div class="field"><label>Project type</label>
+            <select id="bType"><option>UI/UX Design</option><option>Landing Page / Website</option><option>Design System</option><option>UX Audit</option><option>Other</option></select></div>
+          <div class="field"><label>Budget</label><input id="bBudget" placeholder="$500 – $1,000"></div>
+          <div class="field"><label>Call date</label><input type="date" id="bDate"></div>
+          <div class="field"><label>Call time</label><input type="time" id="bTime"></div>
+        </div>
+        <div class="field"><label>Message / notes</label><textarea id="bMsg" rows="3" placeholder="Project niye short note…"></textarea></div>
+        <button class="btn accent" id="addBooking">+ Add booking</button>
+      </div>
+      <div class="panel">
+        <h2>All bookings</h2><p class="sub">Status change kore maintain koro.</p>
+        <div id="bookingList"></div>
+      </div>
+    </section>
+
+    <!-- STORE -->
+    <section data-pane="store" class="hidden">
+      <div class="panel">
+        <h2>Add store product</h2>
+        <p class="sub">UI kit, template, project file — ja sell korte chao. Buy link-e Gumroad / Lemon Squeezy / payment link dao, visitor click kore kinte parbe.</p>
+        <div class="grid">
+          <div class="field"><label>Title *</label><input id="sTitle" placeholder="Dashboard UI Kit"></div>
+          <div class="field"><label>Type</label><input id="sType" placeholder="UI Kit / Template / Project"></div>
+          <div class="field"><label>Platform</label><input id="sPlatform" placeholder="Figma / Webflow / Framer"></div>
+          <div class="field"><label>Price</label><input id="sPrice" placeholder="$49  (khali rakhle Coming soon)"></div>
+          <div class="field"><label>Buy link</label><input id="sLink" placeholder="https://…gumroad.com/l/…"></div>
+          <div class="field"><label>Cover image</label><input type="file" id="sImg" accept="image/*"></div>
+        </div>
+        <div class="field"><label>Description</label><textarea id="sDesc" rows="2" placeholder="Short description…"></textarea></div>
+        <button class="btn accent" id="addProduct">+ Add product</button>
+      </div>
+      <div class="panel"><h2>Products</h2><p class="sub">Site-er Store section-e egulo dekhabe.</p><div id="storeList"></div></div>
+    </section>
+
+    <!-- CV & CONTACT -->
+    <section data-pane="cv" class="hidden">
+      <div class="panel">
+        <h2>CV upload</h2>
+        <p class="sub">PDF CV upload koro (max ~3MB). Site-e “Download CV” button chalu hoye jabe.</p>
+        <div class="row">
+          <input type="file" id="cvFile" accept="application/pdf" style="max-width:360px">
+          <span id="cvState" class="pill">No CV yet</span>
+          <button class="btn small danger hidden" id="cvRemove">Remove CV</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Contact info</h2>
+        <p class="sub">Booking request egulo diyei tomar kache asbe. WhatsApp number dile visitor ek click-e booking pathate parbe.</p>
+        <div class="grid">
+          <div class="field"><label>Public email</label><input id="cEmail" placeholder="you@email.com"></div>
+          <div class="field"><label>WhatsApp (country code shoho)</label><input id="cWhatsapp" placeholder="+8801XXXXXXXXX"></div>
+          <div class="field"><label>LinkedIn URL</label><input id="cLinkedin"></div>
+          <div class="field"><label>GitHub URL</label><input id="cGithub"></div>
+          <div class="field"><label>Calendly / booking link (optional)</label><input id="cCalendly" placeholder="https://calendly.com/…"></div>
+          <div class="field"><label>Availability text</label><input id="cAvail" placeholder="Available for new projects"></div>
+        </div>
+        <button class="btn accent" id="saveContact">Save contact</button>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section data-pane="services" class="hidden">
+      <div class="panel">
+        <h2>Service prices</h2>
+        <p class="sub">Prottek service-er starting price boshao. Khali rakhle “Custom quote” dekhabe.</p>
+        <div id="serviceList"></div>
+        <button class="btn accent mt" id="saveServices">Save prices</button>
+      </div>
+    </section>
+
+    <!-- PUBLISH -->
+    <section data-pane="publish" class="hidden">
+      <div class="panel">
+        <h2>Publish to live site</h2>
+        <p class="sub">Change gula GitHub repo-te <code>data.json</code> hishebe commit hobe, Vercel auto-deploy korbe (1 min). Er jonno ekta GitHub token lagbe — ekbar baniye ekhane boshao, token shudhu ei browser-ei thakbe.</p>
+        <div class="field"><label>GitHub token (fine-grained, shudhu md-shakil-portfolio repo, Contents: Read &amp; write)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_…"></div>
+        <p class="sub">Token banano: GitHub → Settings → Developer settings → Fine-grained tokens → Generate → Repository access: <b>uxshakil/md-shakil-portfolio</b> → Permissions: <b>Contents = Read and write</b>.</p>
+        <div class="row">
+          <button class="btn accent" id="publishBtn">Publish live ↑</button>
+          <button class="btn" id="exportBtn">Export data (JSON)</button>
+          <label class="btn" style="margin:0">Import JSON<input type="file" id="importFile" accept="application/json" class="hidden"></label>
+          <button class="btn danger" id="resetBtn">Reset all</button>
+        </div>
+        <p class="sub mt" id="publishState"></p>
+      </div>
+      <div class="panel">
+        <h2>Admin password</h2>
+        <div class="grid">
+          <div class="field"><label>New password</label><input type="password" id="newPw"></div>
+          <div class="field"><label>&nbsp;</label><button class="btn" id="changePw">Change password</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULTS={
+ contact:{email:"",whatsapp:"",linkedin:"https://www.linkedin.com/in/shakilpivot/",github:"https://github.com/uxshakil",calendly:"",availability:"Available for new projects"},
+ cv:{name:"",dataUrl:""},
+ services:[{title:"UI/UX Design",price:""},{title:"Landing Pages & Websites",price:""},{title:"Design Systems",price:""},{title:"UX Audit & Consulting",price:""}],
+ store:[
+  {id:"p1",type:"UI Kit",platform:"Figma",title:"Dashboard UI Kit",desc:"Dark, data-dense components for SaaS products.",price:"",link:"",img:""},
+  {id:"p2",type:"Template",platform:"Webflow",title:"Agency Landing Template",desc:"Premium one-page site for studios & freelancers.",price:"",link:"",img:""},
+  {id:"p3",type:"UI Kit",platform:"Figma",title:"Fintech Mobile Kit",desc:"Wallet, cards and charts — calm fintech screens.",price:"",link:"",img:""}],
+ bookings:[]
+};
+let data;
+try{data=Object.assign(structuredClone(DEFAULTS),JSON.parse(localStorage.getItem('uxshakil-data')||'{}'));}catch(e){data=structuredClone(DEFAULTS);}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem('uxshakil-data',JSON.stringify(data));}catch(e){toast('Storage full — CV/image chhoto koro');}render();}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('uxshakil:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+
+// Login
+const hasPw=!!localStorage.getItem('uxshakil-admin-pw');
+$('login').classList.remove('hidden');
+if(!hasPw){$('loginTitle').textContent='Set admin password';$('loginSub').textContent='Prothom bar — nijer ekta password set koro.';$('loginBtn').textContent='Set password & open';}
+async function tryLogin(){
+ const pw=$('pw').value.trim();if(pw.length<4)return toast('Password kompokkhe 4 character');
+ const h=await hash(pw);
+ if(!localStorage.getItem('uxshakil-admin-pw')){localStorage.setItem('uxshakil-admin-pw',h);}
+ else if(localStorage.getItem('uxshakil-admin-pw')!==h)return toast('Wrong password');
+ $('login').classList.add('hidden');$('app').classList.remove('hidden');render();
+}
+$('loginBtn').onclick=tryLogin;
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
+$('lockBtn').onclick=()=>location.reload();
+$('changePw').onclick=async()=>{const p=$('newPw').value.trim();if(p.length<4)return toast('Password kompokkhe 4 character');localStorage.setItem('uxshakil-admin-pw',await hash(p));$('newPw').value='';toast('Password changed ✓');};
+
+// Tabs
+$('tabs').addEventListener('click',e=>{
+ const t=e.target.closest('.tab');if(!t)return;
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
+ document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('hidden',p.dataset.pane!==t.dataset.tab));
+});
+
+function render(){
+ $('stBookings').textContent=data.bookings.length;
+ $('stNew').textContent=data.bookings.filter(b=>b.status==='new').length;
+ $('stStore').textContent=data.store.length;
+ $('stCv').textContent=data.cv.dataUrl?'✓':'—';
+ const checks=[
+  [!!data.cv.dataUrl,'CV upload kora'],
+  [!!data.contact.whatsapp,'WhatsApp number (booking request ashar jonno)'],
+  [!!data.contact.email,'Public email'],
+  [data.store.some(p=>p.price&&p.link),'Store-e ontoto 1ta product price + buy link shoho'],
+  [data.services.some(s=>s.price),'Service price bosano'],
+  [!!localStorage.getItem('uxshakil-gh-token'),'GitHub token (live publish-er jonno)']];
+ $('checklist').innerHTML=checks.map(c=>`<div>${c[0]?'✅':'⬜'} ${esc(c[1])}</div>`).join('');
+
+ // bookings
+ const bl=[...data.bookings].sort((a,b)=>((a.date||'9999')+(a.time||'')).localeCompare((b.date||'9999')+(b.time||'')));
+ $('bookingList').innerHTML=bl.length?bl.map(b=>`
+  <div class="item"><div class="grow"><b>${esc(b.name)}</b> <span class="pill ${b.status}">${esc(b.status)}</span>
+   <small>${esc(b.type)}${b.budget?' · '+esc(b.budget):''}${b.date?' · 📅 '+esc(b.date)+(b.time?' '+esc(b.time):''):''}</small>
+   ${b.contact?`<small>${esc(b.contact)}</small>`:''}${b.message?`<small>${esc(b.message)}</small>`:''}</div>
+   <select data-status="${b.id}" style="width:auto"><option ${b.status==='new'?'selected':''}>new</option><option ${b.status==='contacted'?'selected':''}>contacted</option><option ${b.status==='done'?'selected':''}>done</option></select>
+   <button class="btn small danger" data-del-booking="${b.id}">Delete</button></div>`).join('')
+  :'<p class="sub">Ekhono booking nai. Upor theke add koro.</p>';
+
+ // store
+ $('storeList').innerHTML=data.store.length?data.store.map(p=>`
+  <div class="item">${p.img?`<img src="${p.img}" alt="">`:''}<div class="grow"><b>${esc(p.title)}</b>
+   <small>${esc(p.type)} · ${esc(p.platform)} · ${p.price?esc(p.price):'Coming soon'}${p.link?' · buy link ✓':' · buy link nai'}</small>
+   <small>${esc(p.desc)}</small></div>
+   <button class="btn small danger" data-del-product="${p.id}">Delete</button></div>`).join('')
+  :'<p class="sub">Product nai.</p>';
+
+ // cv + contact
+ $('cvState').textContent=data.cv.dataUrl?('CV: '+data.cv.name):'No CV yet';
+ $('cvState').className='pill'+(data.cv.dataUrl?' done':'');
+ $('cvRemove').classList.toggle('hidden',!data.cv.dataUrl);
+ $('cEmail').value=data.contact.email;$('cWhatsapp').value=data.contact.whatsapp;
+ $('cLinkedin').value=data.contact.linkedin;$('cGithub').value=data.contact.github;
+ $('cCalendly').value=data.contact.calendly;$('cAvail').value=data.contact.availability;
+
+ // services
+ $('serviceList').innerHTML=data.services.map((s,i)=>`
+  <div class="grid" style="align-items:end"><div class="field"><label>Service</label><input value="${esc(s.title)}" disabled></div>
+  <div class="field"><label>Starting price</label><input data-svc="${i}" value="${esc(s.price)}" placeholder="From $499"></div></div>`).join('');
+
+ $('ghToken').value=localStorage.getItem('uxshakil-gh-token')||'';
+}
+document.addEventListener('click',e=>{
+ const db=e.target.closest('[data-del-booking]'),dp=e.target.closest('[data-del-product]');
+ if(db){data.bookings=data.bookings.filter(b=>b.id!==db.dataset.delBooking);save();toast('Booking deleted');}
+ if(dp){data.store=data.store.filter(p=>p.id!==dp.dataset.delProduct);save();toast('Product deleted');}
+});
+document.addEventListener('change',e=>{
+ const s=e.target.closest('[data-status]');
+ if(s){const b=data.bookings.find(x=>x.id===s.dataset.status);if(b){b.status=s.value;save();}}
+});
+
+// Bookings
+$('addBooking').onclick=()=>{
+ const name=$('bName').value.trim();if(!name)return toast('Client name dao');
+ data.bookings.push({id:'b'+Date.now(),name,contact:$('bContact').value.trim(),type:$('bType').value,
+  budget:$('bBudget').value.trim(),date:$('bDate').value,time:$('bTime').value,message:$('bMsg').value.trim(),
+  status:'new',created:new Date().toISOString()});
+ ['bName','bContact','bBudget','bDate','bTime','bMsg'].forEach(i=>$(i).value='');
+ save();toast('Booking added ✓');
+};
+
+// Store
+let pendingImg='';
+$('sImg').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{
+  const c=document.createElement('canvas');const scale=Math.min(1,800/img.width);
+  c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  pendingImg=c.toDataURL('image/jpeg',.82);toast('Cover image ready ✓');};
+ img.src=URL.createObjectURL(f);
+});
+$('addProduct').onclick=()=>{
+ const title=$('sTitle').value.trim();if(!title)return toast('Product title dao');
+ data.store.unshift({id:'p'+Date.now(),title,type:$('sType').value.trim()||'Product',
+  platform:$('sPlatform').value.trim()||'Figma',price:$('sPrice').value.trim(),link:$('sLink').value.trim(),
+  desc:$('sDesc').value.trim(),img:pendingImg});
+ ['sTitle','sType','sPlatform','sPrice','sLink','sDesc'].forEach(i=>$(i).value='');$('sImg').value='';pendingImg='';
+ save();toast('Product added ✓ Publish korle live hobe');
+};
+
+// CV
+$('cvFile').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(f.size>3*1024*1024)return toast('CV 3MB-er beshi — chhoto PDF dao');
+ const r=new FileReader();r.onload=()=>{data.cv={name:f.name,dataUrl:r.result};save();toast('CV uploaded ✓');};
+ r.readAsDataURL(f);
+});
+$('cvRemove').onclick=()=>{data.cv={name:'',dataUrl:''};save();toast('CV removed');};
+
+// Contact / services
+$('saveContact').onclick=()=>{
+ data.contact={email:$('cEmail').value.trim(),whatsapp:$('cWhatsapp').value.trim(),
+  linkedin:$('cLinkedin').value.trim(),github:$('cGithub').value.trim(),
+  calendly:$('cCalendly').value.trim(),availability:$('cAvail').value.trim()||'Available for new projects'};
+ save();toast('Contact saved ✓');
+};
+$('saveServices').onclick=()=>{
+ document.querySelectorAll('[data-svc]').forEach(inp=>data.services[+inp.dataset.svc].price=inp.value.trim());
+ save();toast('Prices saved ✓');
+};
+
+// Publish / export / import / reset
+$('exportBtn').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='uxshakil-data.json';a.click();
+};
+$('importFile').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{try{data=Object.assign(structuredClone(DEFAULTS),JSON.parse(t));save();toast('Imported ✓');}catch(_){toast('Invalid JSON');}});
+});
+$('resetBtn').onclick=()=>{if(confirm('Sob data reset hobe?')){data=structuredClone(DEFAULTS);save();toast('Reset done');}};
+$('publishBtn').onclick=async()=>{
+ const token=$('ghToken').value.trim();
+ if(!token)return toast('Age GitHub token boshao');
+ localStorage.setItem('uxshakil-gh-token',token);
+ const repo='uxshakil/md-shakil-portfolio',path='data.json';
+ const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+ $('publishState').textContent='Publishing…';
+ try{
+  let sha;
+  const cur=await fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{headers});
+  if(cur.ok)sha=(await cur.json()).sha;
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const res=await fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{method:'PUT',headers,
+   body:JSON.stringify({message:'Update portfolio data from admin panel',content,...(sha?{sha}:{})})});
+  if(!res.ok)throw new Error((await res.json()).message||res.status);
+  $('publishState').textContent='✅ Published! Vercel 1 minute-e auto-deploy kore live kore dibe.';
+  toast('Published live ↑');
+ }catch(err){$('publishState').textContent='❌ Publish hoyni: '+err.message+' — token-er permission check koro.';}
+};
+</script>
+</body>
+</html>

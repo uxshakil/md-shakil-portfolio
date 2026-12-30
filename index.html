@@ -285,6 +285,22 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
 .portrait{background-image:linear-gradient(180deg,rgba(10,10,9,.06),transparent 35%,transparent 60%,rgba(10,10,9,.45)),var(--photo);background-size:cover;background-position:58% 18%}
 .portrait .grid-lines,.portrait .mono{display:none}
 .rating-card,.portrait .chip{z-index:3}
+
+/* Booking modal */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,5,4,.66);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.modal-card{background:var(--panel);border:1px solid var(--border);border-radius:22px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;padding:30px;position:relative}
+.modal-card h2{font-size:27px;font-weight:500;letter-spacing:-.02em}
+.modal-card h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--accent)}
+.modal-card .sub{color:var(--muted);font-size:14px;margin:8px 0 20px}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--panel2);color:var(--text);cursor:pointer;font-size:16px}
+.bform{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.bform .full{grid-column:1/-1}
+.bform label{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:6px}
+.bform input,.bform select,.bform textarea{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:11px;color:var(--text);font:inherit;font-size:14.5px;padding:11px 13px;outline:none}
+.bform input:focus,.bform select:focus,.bform textarea:focus{border-color:var(--accent)}
+@media(max-width:560px){.bform{grid-template-columns:1fr}}
+.admin-link{opacity:.55}
 </style>
 </head>
 <body>
@@ -300,7 +316,7 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
     <span class="knob"></span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
-  <a class="btn primary" href="#contact">Start a project</a>
+  <a class="btn primary open-booking" href="#book">Start a project</a>
 </div>
 
 <div class="layout">
@@ -311,7 +327,7 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
         <div class="avatar">MS</div>
         <div><h3>MD Shakil</h3><p>Senior UI/UX Designer</p></div>
       </div>
-      <div class="avail"><span class="dot"></span>Available for new projects</div>
+      <div class="avail"><span class="dot"></span><span id="availText">Available for new projects</span></div>
     </div>
 
     <nav class="panel" aria-label="Main">
@@ -345,7 +361,7 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
       <input id="searchInput" type="search" placeholder="Search work, services, articles…">
     </label>
 
-    <a class="cta-btn" href="#contact">
+    <a class="cta-btn open-booking" href="#book">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
       Start a project
     </a>
@@ -359,8 +375,9 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
         <h1>Interfaces &amp; websites that <em>win clients.</em></h1>
         <p>I'm Shakil, a Senior UI/UX Designer. I help products and new businesses launch with a clear identity and an interface that turns visitors into enquiries — from first sketch to live build.</p>
         <div class="btn-row">
-          <a class="btn primary" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Start a project</a>
+          <a class="btn primary open-booking" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Start a project</a>
           <a class="btn ghost" href="#work">View work</a>
+          <a class="btn ghost" id="cvBtn" href="#" download="MD-Shakil-CV.pdf" style="display:none">Download CV ↓</a>
         </div>
       </div>
       <div class="portrait" role="img" aria-label="MD Shakil — Senior UI/UX Designer">
@@ -431,22 +448,22 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
         <div class="service searchable" data-search="ui ux design product interface">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
           <h3>UI/UX Design</h3><p>End-to-end product interfaces — research, flows, wireframes and pixel-perfect UI your developers will love to build.</p>
-          <div class="foot"><b>Custom quote</b><a href="#contact">View service →</a></div>
+          <div class="foot"><b class="svc-price" data-i="0">Custom quote</b><a href="#contact">View service →</a></div>
         </div>
         <div class="service searchable" data-search="landing page website web design conversion">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
           <h3>Landing Pages &amp; Websites</h3><p>Marketing sites and landing pages with one job: turn visitors into enquiries. Premium look, fast load, clear story.</p>
-          <div class="foot"><b>Custom quote</b><a href="#contact">View service →</a></div>
+          <div class="foot"><b class="svc-price" data-i="1">Custom quote</b><a href="#contact">View service →</a></div>
         </div>
         <div class="service searchable" data-search="design system ui kit components figma">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
           <h3>Design Systems</h3><p>Clean, well-named component libraries in Figma — tokens, variants and docs that save your team weeks.</p>
-          <div class="foot"><b>Custom quote</b><a href="#contact">View service →</a></div>
+          <div class="foot"><b class="svc-price" data-i="2">Custom quote</b><a href="#contact">View service →</a></div>
         </div>
         <div class="service searchable" data-search="ux audit consulting review usability">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11l2 2 3.5-4"/></svg></div>
           <h3>UX Audit &amp; Consulting</h3><p>A brutally honest review of your product or site — what to fix first, what to remove, and what to leave alone.</p>
-          <div class="foot"><b>Custom quote</b><a href="#contact">View service →</a></div>
+          <div class="foot"><b class="svc-price" data-i="3">Custom quote</b><a href="#contact">View service →</a></div>
         </div>
       </div>
     </section>
@@ -471,7 +488,7 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
         <div><h2>From the <em>store</em></h2><p>Templates, components and kits from my own client work, ready to use.</p></div>
         <a class="view-all" href="#contact">Visit store ↗</a>
       </div>
-      <div class="store">
+      <div class="store" id="storeGrid">
         <a class="product searchable" href="#contact" data-search="ui kit figma dashboard components">
           <div class="thumb"><span class="platform">Figma</span><div class="art art-kit1"><div class="mini"><i></i><i></i><i></i></div></div></div>
           <div class="info"><small>UI Kit</small><h3>Dashboard UI Kit</h3><p>Dark, data-dense components for SaaS products.</p><div class="price">Coming soon <span>Notify me →</span></div></div>
@@ -523,10 +540,10 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
         <h2>Let's work <em>together</em></h2>
         <p>Tell me about your product, your timeline and the one result that matters. I'll reply with honest next steps — no pressure, no jargon.</p>
         <div class="btn-row">
-          <a class="btn primary" href="https://www.linkedin.com/in/shakilpivot/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Start a project</a>
+          <a class="btn primary open-booking" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Start a project</a>
           <a class="btn ghost" href="https://github.com/uxshakil" target="_blank" rel="noopener">github.com/uxshakil</a>
         </div>
-        <div class="trust"><span class="dot"></span>Currently available · Usually replies within 1 business day</div>
+        <div class="trust"><span class="dot"></span><span id="availText2">Currently available</span> · Usually replies within 1 business day</div>
       </div>
     </section>
 
@@ -550,7 +567,7 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
     <footer>
       <span>© <span id="year"></span> MD Shakil · uxshakil</span>
       <div class="links">
-        <a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#store">Store</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#store">Store</a><a href="#blog">Blog</a><a href="#contact">Contact</a><a href="admin.html" class="admin-link">Admin</a>
       </div>
       <div class="socials">
         <a href="https://www.linkedin.com/in/shakilpivot/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
@@ -559,6 +576,28 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
       <a href="#home">Back to top ↑</a>
     </footer>
   </main>
+</div>
+
+
+<div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-label="Start a project">
+  <div class="modal-card">
+    <button class="modal-close" id="bookingClose" aria-label="Close">✕</button>
+    <h2>Start a <em>project</em></h2>
+    <p class="sub">Project-er detail dao, call-er date/time pick koro — request-ta shoja amar kache pouche jabe.</p>
+    <form class="bform" id="bookingForm">
+      <div><label>Your name *</label><input required id="bkName" placeholder="Your name"></div>
+      <div><label>Email *</label><input required type="email" id="bkEmail" placeholder="you@company.com"></div>
+      <div><label>Project type</label>
+        <select id="bkType"><option>UI/UX Design</option><option>Landing Page / Website</option><option>Design System</option><option>UX Audit</option><option>Other</option></select></div>
+      <div><label>Budget</label>
+        <select id="bkBudget"><option>Not sure yet</option><option>Under $500</option><option>$500 – $1,000</option><option>$1,000 – $3,000</option><option>$3,000+</option></select></div>
+      <div><label>Preferred call date</label><input type="date" id="bkDate"></div>
+      <div><label>Preferred time</label><input type="time" id="bkTime"></div>
+      <div class="full"><label>About your project</label><textarea id="bkMsg" rows="3" placeholder="Ki banate chao, timeline kemon…"></textarea></div>
+      <div class="full"><button class="btn primary" type="submit" style="width:100%;justify-content:center">Book my project →</button></div>
+      <p class="sub full" id="bookingNote" style="margin:0;text-align:center">Usually replies within 1 business day</p>
+    </form>
+  </div>
 </div>
 
 <script>
@@ -624,6 +663,94 @@ document.getElementById('newsForm').addEventListener('submit',e=>{
 });
 
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// ---- Admin-managed data (data.json published from admin.html, localStorage preview) ----
+const DATA_DEFAULTS={
+ contact:{email:"",whatsapp:"",linkedin:"https://www.linkedin.com/in/shakilpivot/",github:"https://github.com/uxshakil",calendly:"",availability:"Available for new projects"},
+ cv:{name:"",dataUrl:""},
+ services:[{title:"UI/UX Design",price:""},{title:"Landing Pages & Websites",price:""},{title:"Design Systems",price:""},{title:"UX Audit & Consulting",price:""}],
+ store:[
+  {id:"p1",type:"UI Kit",platform:"Figma",title:"Dashboard UI Kit",desc:"Dark, data-dense components for SaaS products.",price:"",link:"",img:""},
+  {id:"p2",type:"Template",platform:"Webflow",title:"Agency Landing Template",desc:"Premium one-page site for studios & freelancers.",price:"",link:"",img:""},
+  {id:"p3",type:"UI Kit",platform:"Figma",title:"Fintech Mobile Kit",desc:"Wallet, cards and charts — calm fintech screens.",price:"",link:"",img:""}],
+ bookings:[]
+};
+let SITE_DATA=structuredClone(DATA_DEFAULTS);
+const escH=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function applyData(d){
+  SITE_DATA=d;
+  // CV
+  const cv=document.getElementById('cvBtn');
+  if(d.cv&&d.cv.dataUrl){cv.href=d.cv.dataUrl;cv.download=d.cv.name||'MD-Shakil-CV.pdf';cv.style.display='inline-flex';}
+  // Availability
+  if(d.contact.availability){
+    const a=document.getElementById('availText');if(a)a.textContent=d.contact.availability;
+    const a2=document.getElementById('availText2');if(a2)a2.textContent=d.contact.availability;
+  }
+  // Service prices
+  document.querySelectorAll('.svc-price').forEach(el=>{
+    const svc=d.services[+el.dataset.i];
+    if(svc&&svc.price)el.textContent=svc.price;
+  });
+  // Store
+  const grid=document.getElementById('storeGrid');
+  if(grid&&Array.isArray(d.store)&&d.store.length){
+    const arts=['art-kit1','art-kit2','art-kit3'];
+    grid.innerHTML=d.store.map((p,i)=>`
+      <a class="product searchable" href="${p.link?escH(p.link):'#contact'}" ${p.link?'target="_blank" rel="noopener"':''} data-search="${escH((p.title+' '+p.type+' '+p.platform).toLowerCase())}">
+        <div class="thumb"><span class="platform">${escH(p.platform||'Figma')}</span>
+          ${p.img?`<div class="art" style="background-image:url('${p.img}');background-size:cover;background-position:center"></div>`
+                 :`<div class="art ${arts[i%3]}"><div class="mini"><i></i><i></i><i></i></div></div>`}
+        </div>
+        <div class="info"><small>${escH(p.type||'Product')}</small><h3>${escH(p.title)}</h3><p>${escH(p.desc)}</p>
+        <div class="price">${p.price?escH(p.price):'Coming soon'} <span>${p.link?'Buy now →':'Notify me →'}</span></div></div>
+      </a>`).join('');
+  }
+}
+(async()=>{
+  let merged=structuredClone(DATA_DEFAULTS);
+  try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)merged=Object.assign(merged,await r.json());}catch(e){}
+  try{const local=JSON.parse(localStorage.getItem('uxshakil-data')||'null');if(local)merged=Object.assign(merged,local);}catch(e){}
+  applyData(merged);
+})();
+
+// ---- Booking modal ----
+const modal=document.getElementById('bookingModal');
+function openBooking(e){if(e)e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden';}
+function closeBooking(){modal.classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.open-booking').forEach(b=>b.addEventListener('click',openBooking));
+document.getElementById('bookingClose').addEventListener('click',closeBooking);
+modal.addEventListener('click',e=>{if(e.target===modal)closeBooking();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBooking();});
+if(location.hash==='#book')openBooking();
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const b={id:'b'+Date.now(),name:v('bkName'),contact:v('bkEmail'),type:v('bkType'),budget:v('bkBudget'),
+           date:v('bkDate'),time:v('bkTime'),message:v('bkMsg'),status:'new',created:new Date().toISOString()};
+  // save locally (admin panel in this browser can see it)
+  try{
+    const local=JSON.parse(localStorage.getItem('uxshakil-data')||'{}');
+    local.bookings=[...(local.bookings||[]),b];
+    localStorage.setItem('uxshakil-data',JSON.stringify(local));
+  }catch(err){}
+  const text=`Hi Shakil! Ami ${b.name}. Project: ${b.type}. Budget: ${b.budget}.`+
+    (b.date?` Call: ${b.date}${b.time?' '+b.time:''}.`:'')+
+    (b.message?` ${b.message}`:'')+` — ${b.contact}`;
+  const c=SITE_DATA.contact||{};
+  const note=document.getElementById('bookingNote');
+  if(c.whatsapp){
+    note.textContent='WhatsApp khulche — Send chaplei booking pouche jabe ✓';
+    window.open('https://wa.me/'+c.whatsapp.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(text),'_blank');
+  }else if(c.email){
+    note.textContent='Email app khulche — Send chaplei booking pouche jabe ✓';
+    location.href='mailto:'+c.email+'?subject='+encodeURIComponent('New project: '+b.type+' — '+b.name)+'&body='+encodeURIComponent(text);
+  }else{
+    note.innerHTML='Request save hoyeche ✓ Fast reply-er jonno <a href="'+escH(c.linkedin||'#')+'" target="_blank" rel="noopener" style="color:var(--accent)">LinkedIn-e message dao</a>.';
+  }
+  e.target.reset();
+});
+
 </script>
 </body>
 </html>
