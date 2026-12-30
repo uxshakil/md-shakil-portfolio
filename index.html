@@ -343,7 +343,6 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
     <div class="panel">
       <div class="group-label">Connect</div>
       <a class="nav-row" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact<span class="ext">↗</span></a>
-      <a class="nav-row" href="https://www.linkedin.com/in/shakilpivot/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>LinkedIn<span class="ext">↗</span></a>
       <a class="nav-row" href="https://github.com/uxshakil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.55v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>GitHub<span class="ext">↗</span></a>
     </div>
 
@@ -408,7 +407,7 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
     <section id="work" class="reveal" style="margin-top:84px">
       <div class="sec-head">
         <div><h2>Selected <em>work</em></h2><p>Recent product interfaces and websites, each built around one clear business goal.</p></div>
-        <a class="view-all" href="https://www.linkedin.com/in/shakilpivot/" target="_blank" rel="noopener">All work ↗</a>
+        <a class="view-all" href="#work">All work ↗</a>
       </div>
       <div class="bento">
         <a class="project large searchable" href="#contact" data-search="prismara one dental loupes landing page medical">
@@ -570,7 +569,6 @@ footer .socials a:hover{background:var(--accent);border-color:var(--accent);colo
         <a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#store">Store</a><a href="#blog">Blog</a><a href="#contact">Contact</a><a href="admin.html" class="admin-link">Admin</a>
       </div>
       <div class="socials">
-        <a href="https://www.linkedin.com/in/shakilpivot/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
         <a href="https://github.com/uxshakil" target="_blank" rel="noopener" aria-label="GitHub">gh</a>
       </div>
       <a href="#home">Back to top ↑</a>
@@ -658,7 +656,7 @@ input?.addEventListener('input',()=>{
 // Newsletter (honest: no backend yet)
 document.getElementById('newsForm').addEventListener('submit',e=>{
   e.preventDefault();
-  document.getElementById('newsNote').textContent='Thanks! Newsletter is launching soon — connect on LinkedIn meanwhile.';
+  document.getElementById('newsNote').textContent='Thanks! Newsletter is launching soon.';
   e.target.reset();
 });
 
@@ -666,7 +664,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 // ---- Admin-managed data (data.json published from admin.html, localStorage preview) ----
 const DATA_DEFAULTS={
- contact:{email:"",whatsapp:"",linkedin:"https://www.linkedin.com/in/shakilpivot/",github:"https://github.com/uxshakil",calendly:"",availability:"Available for new projects"},
+ contact:{email:"",whatsapp:"",linkedin:"",github:"https://github.com/uxshakil",calendly:"",availability:"Available for new projects"},
  cv:{name:"",dataUrl:""},
  services:[{title:"UI/UX Design",price:""},{title:"Landing Pages & Websites",price:""},{title:"Design Systems",price:""},{title:"UX Audit & Consulting",price:""}],
  store:[
@@ -746,7 +744,7 @@ document.getElementById('bookingForm').addEventListener('submit',e=>{
     note.textContent='Email app khulche — Send chaplei booking pouche jabe ✓';
     location.href='mailto:'+c.email+'?subject='+encodeURIComponent('New project: '+b.type+' — '+b.name)+'&body='+encodeURIComponent(text);
   }else{
-    note.innerHTML='Request save hoyeche ✓ Fast reply-er jonno <a href="'+escH(c.linkedin||'#')+'" target="_blank" rel="noopener" style="color:var(--accent)">LinkedIn-e message dao</a>.';
+    note.textContent='Request save hoyeche ✓ Shakil khub shighroi reply dibe.';
   }
   e.target.reset();
 });
