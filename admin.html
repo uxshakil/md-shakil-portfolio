@@ -231,14 +231,13 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');set
 async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('uxshakil:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 
 // Login
-const hasPw=!!localStorage.getItem('uxshakil-admin-pw');
 $('login').classList.remove('hidden');
-if(!hasPw){$('loginTitle').textContent='Set admin password';$('loginSub').textContent='Prothom bar — nijer ekta password set koro.';$('loginBtn').textContent='Set password & open';}
 async function tryLogin(){
  const pw=$('pw').value.trim();if(pw.length<4)return toast('Password kompokkhe 4 character');
  const h=await hash(pw);
- if(!localStorage.getItem('uxshakil-admin-pw')){localStorage.setItem('uxshakil-admin-pw',h);}
- else if(localStorage.getItem('uxshakil-admin-pw')!==h)return toast('Wrong password');
+ const stored=localStorage.getItem('uxshakil-admin-pw');
+ if(stored){if(stored!==h)return toast('Wrong password');}
+ else if(h!==await hash('shakil@123'))return toast('Wrong password');
  $('login').classList.add('hidden');$('app').classList.remove('hidden');render();
 }
 $('loginBtn').onclick=tryLogin;
