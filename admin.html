@@ -82,6 +82,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
     <p class="sub" id="loginSub">MD Shakil portfolio maintain korar panel.</p>
     <div class="field"><label>Password</label><input type="password" id="pw" autocomplete="current-password" placeholder="••••••••"></div>
     <button class="btn primary" id="loginBtn" style="width:100%;justify-content:center">Unlock panel</button>
+    <button class="btn hidden" id="demoLogin" style="width:100%;justify-content:center;margin-top:10px">Open with dummy password</button>
     <p class="sub mt">Password ei browser-ei thake. Public site-e change publish korte “Publish” tab theke GitHub-e pathate hobe.</p>
   </div>
 
@@ -278,6 +279,8 @@ async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEnco
 
 // Login
 $('login').classList.remove('hidden');
+if(!localStorage.getItem('uxshakil-admin-pw'))$('demoLogin').classList.remove('hidden');
+$('demoLogin').onclick=()=>{$('login').classList.add('hidden');$('app').classList.remove('hidden');render();toast('Dummy login ✓ Publish tab theke nijer password set koro');};
 async function tryLogin(){
  const pw=$('pw').value.trim();if(pw.length<4)return toast('Password kompokkhe 4 character');
  const h=await hash(pw);
