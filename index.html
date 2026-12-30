@@ -502,7 +502,7 @@ section[id],main[id]{scroll-margin-top:84px}
         <div><h2>Selected <em>work</em></h2><p>Recent product interfaces and websites, each built around one clear business goal.</p></div>
         <a class="view-all" href="#work">All work ↗</a>
       </div>
-      <div class="bento">
+      <div class="bento" id="workGrid">
         <a class="project large searchable" href="#contact" data-search="prismara one dental loupes landing page medical">
           <div class="thumb">
             <span class="metric"><b>53g</b> at 3.5× magnification</span><span class="new-tag">New</span>
@@ -527,6 +527,7 @@ section[id],main[id]{scroll-margin-top:84px}
           </a>
         </div>
       </div>
+      <div class="store" id="workMore" style="margin-top:16px"></div>
       <div class="no-results" id="noResults">Nothing matches that search yet — try “Prismara”, “app” or “design system”.</div>
     </section>
 
@@ -764,6 +765,10 @@ const DATA_DEFAULTS={
   {id:"p1",type:"UI Kit",platform:"Figma",title:"Dashboard UI Kit",desc:"Dark, data-dense components for SaaS products.",price:"",link:"",img:""},
   {id:"p2",type:"Template",platform:"Webflow",title:"Agency Landing Template",desc:"Premium one-page site for studios & freelancers.",price:"",link:"",img:""},
   {id:"p3",type:"UI Kit",platform:"Figma",title:"Fintech Mobile Kit",desc:"Wallet, cards and charts — calm fintech screens.",price:"",link:"",img:""}],
+ projects:[
+  {id:"pr1",title:"Prismara One",category:"Landing Page",desc:"Titanium prismatic loupes for Australian dentists — product story, specs & conversion flow.",year:"2026",metric:"53g at 3.5× magnification",link:"",img:"",art:"art-prismara",headline:"See every detail. Feel nothing."},
+  {id:"pr2",title:"AURAL",category:"Concept",desc:"High-end headphones landing experience.",year:"2026",metric:"4 immersive pages",link:"",img:"",art:"art-aural",headline:"Sound, sculpted."},
+  {id:"pr3",title:"ORBIT",category:"Mobile App",desc:"Crypto portfolio app — calm, clear, fast.",year:"2026",metric:"3 core screens",link:"",img:"",art:"art-orbit",headline:"Crypto, in orbit."}],
  bookings:[]
 };
 let SITE_DATA=structuredClone(DATA_DEFAULTS);
@@ -783,6 +788,25 @@ function applyData(d){
     const svc=d.services[+el.dataset.i];
     if(svc&&svc.price)el.textContent=svc.price;
   });
+
+  // Projects (Selected work)
+  const wg=document.getElementById('workGrid'), wm=document.getElementById('workMore');
+  if(wg&&Array.isArray(d.projects)&&d.projects.length){
+    const card=(p,large)=>`
+      <a class="project ${large?'large':''} searchable" href="${p.link?escH(p.link):'#book'}" ${p.link?'target="_blank" rel="noopener"':''} data-search="${escH((p.title+' '+p.category).toLowerCase())}">
+        <div class="thumb">
+          ${p.metric?`<span class="metric"><b>◆</b> ${escH(p.metric)}</span>`:''}
+          ${p.img?`<div class="art" style="background-image:url('${p.img}');background-size:cover;background-position:center"></div>`
+                 :`<div class="art ${escH(p.art||'art-prismara')}"><div class="screen"><small>${escH(p.title)}</small><h4>${escH(p.headline||p.title)}</h4><div class="rows"><i></i><i></i>${large?'<i></i>':''}</div></div></div>`}
+        </div>
+        <div class="info"><div><h3>${escH(p.title)} <span>· ${escH(p.category||'Project')}</span></h3><p>${escH(p.desc)}</p></div>
+        <div class="year">${escH(p.year||'')}<span class="arr">↗</span></div></div>
+      </a>`;
+    const [first,...rest]=d.projects;
+    wg.innerHTML=card(first,true)+`<div class="stack">${rest.slice(0,2).map(p=>card(p,false)).join('')}</div>`;
+    if(wm)wm.innerHTML=rest.slice(2).map(p=>card(p,false)).join('');
+    wg.querySelectorAll('.open-booking').forEach(()=>{});
+  }
   // Store
   const grid=document.getElementById('storeGrid');
   if(grid&&Array.isArray(d.store)&&d.store.length){

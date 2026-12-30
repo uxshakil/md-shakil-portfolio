@@ -56,6 +56,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .mt{margin-top:16px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#fff;color:#111;font-weight:600;border-radius:999px;padding:12px 22px;transition:.3s;z-index:99;box-shadow:0 16px 40px rgba(0,0,0,.4)}
 .toast.show{transform:translateX(-50%)}
+
+@media(max-width:640px){
+ .wrap{padding:18px 14px 50px}
+ header{gap:10px} header h1{font-size:19px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{flex-shrink:0}
+ .panel{padding:18px 16px;border-radius:16px}
+ input,select,textarea{font-size:16px}
+ .item{flex-direction:column}
+ .item img{width:100%;height:150px}
+ .item .btn,.item select{width:100%;justify-content:center}
+ .btn{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -86,6 +100,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
     <div class="tabs" id="tabs">
       <button class="tab active" data-tab="overview">Overview</button>
       <button class="tab" data-tab="bookings">Bookings / Schedule</button>
+      <button class="tab" data-tab="projects">Projects upload</button>
       <button class="tab" data-tab="store">Store (sell)</button>
       <button class="tab" data-tab="cv">CV &amp; Contact</button>
       <button class="tab" data-tab="services">Services</button>
@@ -97,6 +112,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
       <div class="cards">
         <div class="stat"><div class="n" id="stBookings">0</div><p>Bookings / schedule</p></div>
         <div class="stat"><div class="n" id="stNew">0</div><p>New requests</p></div>
+        <div class="stat"><div class="n" id="stProjects">0</div><p>Projects uploaded</p></div>
         <div class="stat"><div class="n" id="stStore">0</div><p>Store products</p></div>
         <div class="stat"><div class="n" id="stCv">—</div><p>CV uploaded</p></div>
       </div>
@@ -128,10 +144,34 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
       </div>
     </section>
 
+
+    <!-- PROJECTS -->
+    <section data-pane="projects" class="hidden">
+      <div class="panel">
+        <h2 id="projFormTitle">Upload project</h2>
+        <p class="sub">Site-er <b>Selected work</b> section-e dekhabe. Prothom project-ta boro card, porer 2ta pashe, baki gula niche grid-e. Cover image dile setai dekhabe.</p>
+        <div class="grid">
+          <div class="field"><label>Project title *</label><input id="pTitle" placeholder="Prismara One"></div>
+          <div class="field"><label>Category</label><input id="pCat" placeholder="Landing Page / Mobile App / Branding"></div>
+          <div class="field"><label>Year</label><input id="pYear" placeholder="2026"></div>
+          <div class="field"><label>Metric badge (optional)</label><input id="pMetric" placeholder="53g at 3.5× / +40% conversion"></div>
+          <div class="field"><label>Project link (optional)</label><input id="pLink" placeholder="https://…"></div>
+          <div class="field"><label>Cover image upload</label><input type="file" id="pImg" accept="image/*"></div>
+        </div>
+        <div id="pImgPreview" class="hidden" style="margin-bottom:14px"><img id="pImgPreviewImg" style="width:100%;max-height:240px;object-fit:cover;border-radius:14px;border:1px solid var(--border)" alt="Cover preview"></div>
+        <div class="field"><label>Description</label><textarea id="pDesc" rows="2" placeholder="Project niye 1-2 line…"></textarea></div>
+        <div class="row">
+          <button class="btn accent" id="addProject">+ Upload project</button>
+          <button class="btn hidden" id="cancelProjectEdit">Cancel edit</button>
+        </div>
+      </div>
+      <div class="panel"><h2>Uploaded projects</h2><p class="sub">Order onujayi site-e dekhabe. Edit / delete korte parba.</p><div id="projectList"></div></div>
+    </section>
+
     <!-- STORE -->
     <section data-pane="store" class="hidden">
       <div class="panel">
-        <h2>Add store product</h2>
+        <h2 id="storeFormTitle">Add store product</h2>
         <p class="sub">UI kit, template, project file — ja sell korte chao. Buy link-e Gumroad / Lemon Squeezy / payment link dao, visitor click kore kinte parbe.</p>
         <div class="grid">
           <div class="field"><label>Title *</label><input id="sTitle" placeholder="Dashboard UI Kit"></div>
@@ -141,8 +181,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
           <div class="field"><label>Buy link</label><input id="sLink" placeholder="https://…gumroad.com/l/…"></div>
           <div class="field"><label>Cover image</label><input type="file" id="sImg" accept="image/*"></div>
         </div>
+        <div id="sImgPreview" class="hidden" style="margin-bottom:14px"><img id="sImgPreviewImg" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--border)" alt="Product cover preview"></div>
         <div class="field"><label>Description</label><textarea id="sDesc" rows="2" placeholder="Short description…"></textarea></div>
-        <button class="btn accent" id="addProduct">+ Add product</button>
+        <div class="row"><button class="btn accent" id="addProduct">+ Add product</button>
+        <button class="btn hidden" id="cancelProductEdit">Cancel edit</button></div>
       </div>
       <div class="panel"><h2>Products</h2><p class="sub">Site-er Store section-e egulo dekhabe.</p><div id="storeList"></div></div>
     </section>
@@ -220,6 +262,10 @@ const DEFAULTS={
   {id:"p1",type:"UI Kit",platform:"Figma",title:"Dashboard UI Kit",desc:"Dark, data-dense components for SaaS products.",price:"",link:"",img:""},
   {id:"p2",type:"Template",platform:"Webflow",title:"Agency Landing Template",desc:"Premium one-page site for studios & freelancers.",price:"",link:"",img:""},
   {id:"p3",type:"UI Kit",platform:"Figma",title:"Fintech Mobile Kit",desc:"Wallet, cards and charts — calm fintech screens.",price:"",link:"",img:""}],
+ projects:[
+  {id:"pr1",title:"Prismara One",category:"Landing Page",desc:"Titanium prismatic loupes for Australian dentists — product story, specs & conversion flow.",year:"2026",metric:"53g at 3.5× magnification",link:"",img:"",art:"art-prismara",headline:"See every detail. Feel nothing."},
+  {id:"pr2",title:"AURAL",category:"Concept",desc:"High-end headphones landing experience.",year:"2026",metric:"4 immersive pages",link:"",img:"",art:"art-aural",headline:"Sound, sculpted."},
+  {id:"pr3",title:"ORBIT",category:"Mobile App",desc:"Crypto portfolio app — calm, clear, fast.",year:"2026",metric:"3 core screens",link:"",img:"",art:"art-orbit",headline:"Crypto, in orbit."}],
  bookings:[]
 };
 let data;
@@ -256,6 +302,7 @@ function render(){
  $('stBookings').textContent=data.bookings.length;
  $('stNew').textContent=data.bookings.filter(b=>b.status==='new').length;
  $('stStore').textContent=data.store.length;
+ $('stProjects').textContent=(data.projects||[]).length;
  $('stCv').textContent=data.cv.dataUrl?'✓':'—';
  const checks=[
   [!!data.cv.dataUrl,'CV upload kora'],
@@ -281,8 +328,20 @@ function render(){
   <div class="item">${p.img?`<img src="${p.img}" alt="">`:''}<div class="grow"><b>${esc(p.title)}</b>
    <small>${esc(p.type)} · ${esc(p.platform)} · ${p.price?esc(p.price):'Coming soon'}${p.link?' · buy link ✓':' · buy link nai'}</small>
    <small>${esc(p.desc)}</small></div>
+   <button class="btn small" data-edit-product="${p.id}">Edit</button>
    <button class="btn small danger" data-del-product="${p.id}">Delete</button></div>`).join('')
   :'<p class="sub">Product nai.</p>';
+
+
+ // projects
+ const pl=$('projectList');
+ if(pl)pl.innerHTML=(data.projects||[]).length?data.projects.map((p,i)=>`
+  <div class="item">${p.img?`<img src="${p.img}" alt="">`:''}<div class="grow"><b>${i+1}. ${esc(p.title)}</b> <span class="pill">${esc(p.category||'Project')}</span>
+   <small>${esc(p.year||'')}${p.metric?' · '+esc(p.metric):''}${p.img?' · cover image ✓':' · cover image nai'}</small>
+   <small>${esc(p.desc)}</small></div>
+   <button class="btn small" data-edit-project="${p.id}">Edit</button>
+   <button class="btn small danger" data-del-project="${p.id}">Delete</button></div>`).join('')
+  :'<p class="sub">Project nai — upor theke upload koro.</p>';
 
  // cv + contact
  $('cvState').textContent=data.cv.dataUrl?('CV: '+data.cv.name):'No CV yet';
@@ -300,9 +359,14 @@ function render(){
  $('ghToken').value=localStorage.getItem('uxshakil-gh-token')||'';
 }
 document.addEventListener('click',e=>{
- const db=e.target.closest('[data-del-booking]'),dp=e.target.closest('[data-del-product]');
+ const db=e.target.closest('[data-del-booking]'),dp=e.target.closest('[data-del-product]'),
+       dpr=e.target.closest('[data-del-project]'),ep=e.target.closest('[data-edit-product]'),
+       epr=e.target.closest('[data-edit-project]');
  if(db){data.bookings=data.bookings.filter(b=>b.id!==db.dataset.delBooking);save();toast('Booking deleted');}
  if(dp){data.store=data.store.filter(p=>p.id!==dp.dataset.delProduct);save();toast('Product deleted');}
+ if(dpr){data.projects=data.projects.filter(p=>p.id!==dpr.dataset.delProject);save();toast('Project deleted');}
+ if(ep){const p=data.store.find(x=>x.id===ep.dataset.editProduct);if(p)editProduct(p);}
+ if(epr){const p=data.projects.find(x=>x.id===epr.dataset.editProject);if(p)editProject(p);}
 });
 document.addEventListener('change',e=>{
  const s=e.target.closest('[data-status]');
@@ -320,22 +384,77 @@ $('addBooking').onclick=()=>{
 };
 
 // Store
-let pendingImg='';
+function readImage(file,cb){
+ const img=new Image();img.onload=()=>{
+  const c=document.createElement('canvas');const scale=Math.min(1,1000/img.width);
+  c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  cb(c.toDataURL('image/jpeg',.82));};
+ img.src=URL.createObjectURL(file);
+}
+let pendingImg='',editingProductId=null;
 $('sImg').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
- const img=new Image();img.onload=()=>{
-  const c=document.createElement('canvas');const scale=Math.min(1,800/img.width);
-  c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  pendingImg=c.toDataURL('image/jpeg',.82);toast('Cover image ready ✓');};
- img.src=URL.createObjectURL(f);
+ readImage(f,d=>{pendingImg=d;$('sImgPreviewImg').src=d;$('sImgPreview').classList.remove('hidden');toast('Cover image ready ✓');});
 });
+function editProduct(p){
+ editingProductId=p.id;pendingImg=p.img||'';
+ $('sTitle').value=p.title;$('sType').value=p.type;$('sPlatform').value=p.platform;
+ $('sPrice').value=p.price;$('sLink').value=p.link;$('sDesc').value=p.desc;
+ if(p.img){$('sImgPreviewImg').src=p.img;$('sImgPreview').classList.remove('hidden');}
+ $('storeFormTitle').textContent='Edit product';$('addProduct').textContent='Save changes';
+ $('cancelProductEdit').classList.remove('hidden');
+ document.querySelector('[data-tab="store"]').click();window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetProductForm(){
+ editingProductId=null;pendingImg='';
+ ['sTitle','sType','sPlatform','sPrice','sLink','sDesc'].forEach(i=>$(i).value='');$('sImg').value='';
+ $('sImgPreview').classList.add('hidden');
+ $('storeFormTitle').textContent='Add store product';$('addProduct').textContent='+ Add product';
+ $('cancelProductEdit').classList.add('hidden');
+}
+$('cancelProductEdit').onclick=resetProductForm;
 $('addProduct').onclick=()=>{
  const title=$('sTitle').value.trim();if(!title)return toast('Product title dao');
- data.store.unshift({id:'p'+Date.now(),title,type:$('sType').value.trim()||'Product',
+ const item={id:editingProductId||'p'+Date.now(),title,type:$('sType').value.trim()||'Product',
   platform:$('sPlatform').value.trim()||'Figma',price:$('sPrice').value.trim(),link:$('sLink').value.trim(),
-  desc:$('sDesc').value.trim(),img:pendingImg});
- ['sTitle','sType','sPlatform','sPrice','sLink','sDesc'].forEach(i=>$(i).value='');$('sImg').value='';pendingImg='';
- save();toast('Product added ✓ Publish korle live hobe');
+  desc:$('sDesc').value.trim(),img:pendingImg};
+ if(editingProductId)data.store=data.store.map(p=>p.id===editingProductId?item:p);
+ else data.store.unshift(item);
+ resetProductForm();save();toast('Product saved ✓ Publish tab theke live koro');
+};
+
+// Projects upload/edit
+let pendingProjImg='',editingProjectId=null;
+$('pImg').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ readImage(f,d=>{pendingProjImg=d;$('pImgPreviewImg').src=d;$('pImgPreview').classList.remove('hidden');toast('Cover image ready ✓');});
+});
+function editProject(p){
+ editingProjectId=p.id;pendingProjImg=p.img||'';
+ $('pTitle').value=p.title;$('pCat').value=p.category;$('pYear').value=p.year;
+ $('pMetric').value=p.metric||'';$('pLink').value=p.link||'';$('pDesc').value=p.desc;
+ if(p.img){$('pImgPreviewImg').src=p.img;$('pImgPreview').classList.remove('hidden');}
+ $('projFormTitle').textContent='Edit project';$('addProject').textContent='Save changes';
+ $('cancelProjectEdit').classList.remove('hidden');
+ document.querySelector('[data-tab="projects"]').click();window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetProjectForm(){
+ editingProjectId=null;pendingProjImg='';
+ ['pTitle','pCat','pYear','pMetric','pLink','pDesc'].forEach(i=>$(i).value='');$('pImg').value='';
+ $('pImgPreview').classList.add('hidden');
+ $('projFormTitle').textContent='Upload project';$('addProject').textContent='+ Upload project';
+ $('cancelProjectEdit').classList.add('hidden');
+}
+$('cancelProjectEdit').onclick=resetProjectForm;
+$('addProject').onclick=()=>{
+ const title=$('pTitle').value.trim();if(!title)return toast('Project title dao');
+ const old=(data.projects||[]).find(p=>p.id===editingProjectId)||{};
+ const item={id:editingProjectId||'pr'+Date.now(),title,category:$('pCat').value.trim()||'Project',
+  year:$('pYear').value.trim(),metric:$('pMetric').value.trim(),link:$('pLink').value.trim(),
+  desc:$('pDesc').value.trim(),img:pendingProjImg,art:old.art||'art-prismara',headline:old.headline||title};
+ if(editingProjectId)data.projects=data.projects.map(p=>p.id===editingProjectId?item:p);
+ else data.projects=[...(data.projects||[]),item];
+ resetProjectForm();save();toast('Project uploaded ✓ Publish tab theke live koro');
 };
 
 // CV
